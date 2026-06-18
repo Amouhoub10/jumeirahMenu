@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ChevronLeft, Globe } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { FadeIn, Ornament } from "@/components/brand";
-import { menuData, sections } from "@/lib/menu-data";
+import { menuData, sections, type Section } from "@/lib/menu-data";
 import { cat, t } from "@/lib/i18n";
 import { useLang } from "@/lib/lang-store";
 
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/menu/$section")({
 });
 
 function SectionPage() {
-  const { section } = Route.useLoaderData();
+  const { section } = Route.useLoaderData() as { section: Section };
   const [lang] = useLang();
   const navigate = useNavigate();
   const [active, setActive] = useState(section.subcategories[0]?.key ?? "");
