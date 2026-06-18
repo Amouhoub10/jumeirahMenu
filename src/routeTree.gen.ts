@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MenuIndexRouteImport } from './routes/menu.index'
+import { Route as MenuSectionRouteImport } from './routes/menu.$section'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,30 +23,39 @@ const MenuIndexRoute = MenuIndexRouteImport.update({
   path: '/menu/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MenuSectionRoute = MenuSectionRouteImport.update({
+  id: '/menu/$section',
+  path: '/menu/$section',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/menu/$section': typeof MenuSectionRoute
   '/menu/': typeof MenuIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/menu/$section': typeof MenuSectionRoute
   '/menu': typeof MenuIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/menu/$section': typeof MenuSectionRoute
   '/menu/': typeof MenuIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/menu/'
+  fullPaths: '/' | '/menu/$section' | '/menu/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/menu'
-  id: '__root__' | '/' | '/menu/'
+  to: '/' | '/menu/$section' | '/menu'
+  id: '__root__' | '/' | '/menu/$section' | '/menu/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MenuSectionRoute: typeof MenuSectionRoute
   MenuIndexRoute: typeof MenuIndexRoute
 }
 
@@ -65,11 +75,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MenuIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/menu/$section': {
+      id: '/menu/$section'
+      path: '/menu/$section'
+      fullPath: '/menu/$section'
+      preLoaderRoute: typeof MenuSectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MenuSectionRoute: MenuSectionRoute,
   MenuIndexRoute: MenuIndexRoute,
 }
 export const routeTree = rootRouteImport
