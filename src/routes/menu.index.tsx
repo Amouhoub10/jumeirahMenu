@@ -6,7 +6,7 @@ import { sections } from "@/lib/menu-data";
 import { cat, t } from "@/lib/i18n";
 import { useLang } from "@/lib/lang-store";
 
-export const Route = createFileRoute("/menu")({
+export const Route = createFileRoute("/menu/")({
   head: () => ({
     meta: [
       { title: "Jumeirah — Catégories" },
