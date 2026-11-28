@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import type { Lang } from "./i18n";
+import type { Lang } from "./content";
 
 const KEY = "jumeirah-lang";
 
 export function getStoredLang(): Lang | null {
   if (typeof window === "undefined") return null;
   const v = window.localStorage.getItem(KEY);
-  if (v === "fr" || v === "en" || v === "ar" || v === "nl") return v;
+  if (v === "fr" || v === "en" || v === "ar" || v === "nl" || v === "es") return v;
   return null;
 }
 

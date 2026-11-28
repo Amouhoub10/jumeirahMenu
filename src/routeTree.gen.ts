@@ -9,10 +9,25 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TrouvezNousRouteImport } from './routes/trouvez-nous'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MenuIndexRouteImport } from './routes/menu.index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as MenuSectionRouteImport } from './routes/menu.$section'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminMenuCategoryKeyRouteImport } from './routes/admin.menu.$categoryKey'
 
+const TrouvezNousRoute = TrouvezNousRouteImport.update({
+  id: '/trouvez-nous',
+  path: '/trouvez-nous',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -23,44 +38,113 @@ const MenuIndexRoute = MenuIndexRouteImport.update({
   path: '/menu/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
 const MenuSectionRoute = MenuSectionRouteImport.update({
   id: '/menu/$section',
   path: '/menu/$section',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMenuCategoryKeyRoute = AdminMenuCategoryKeyRouteImport.update({
+  id: '/menu/$categoryKey',
+  path: '/menu/$categoryKey',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/trouvez-nous': typeof TrouvezNousRoute
+  '/admin/login': typeof AdminLoginRoute
   '/menu/$section': typeof MenuSectionRoute
+  '/admin/': typeof AdminIndexRoute
   '/menu/': typeof MenuIndexRoute
+  '/admin/menu/$categoryKey': typeof AdminMenuCategoryKeyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/trouvez-nous': typeof TrouvezNousRoute
+  '/admin/login': typeof AdminLoginRoute
   '/menu/$section': typeof MenuSectionRoute
+  '/admin': typeof AdminIndexRoute
   '/menu': typeof MenuIndexRoute
+  '/admin/menu/$categoryKey': typeof AdminMenuCategoryKeyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/trouvez-nous': typeof TrouvezNousRoute
+  '/admin/login': typeof AdminLoginRoute
   '/menu/$section': typeof MenuSectionRoute
+  '/admin/': typeof AdminIndexRoute
   '/menu/': typeof MenuIndexRoute
+  '/admin/menu/$categoryKey': typeof AdminMenuCategoryKeyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/menu/$section' | '/menu/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/trouvez-nous'
+    | '/admin/login'
+    | '/menu/$section'
+    | '/admin/'
+    | '/menu/'
+    | '/admin/menu/$categoryKey'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/menu/$section' | '/menu'
-  id: '__root__' | '/' | '/menu/$section' | '/menu/'
+  to:
+    | '/'
+    | '/trouvez-nous'
+    | '/admin/login'
+    | '/menu/$section'
+    | '/admin'
+    | '/menu'
+    | '/admin/menu/$categoryKey'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/trouvez-nous'
+    | '/admin/login'
+    | '/menu/$section'
+    | '/admin/'
+    | '/menu/'
+    | '/admin/menu/$categoryKey'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  TrouvezNousRoute: typeof TrouvezNousRoute
   MenuSectionRoute: typeof MenuSectionRoute
   MenuIndexRoute: typeof MenuIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/trouvez-nous': {
+      id: '/trouvez-nous'
+      path: '/trouvez-nous'
+      fullPath: '/trouvez-nous'
+      preLoaderRoute: typeof TrouvezNousRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -75,6 +159,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MenuIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/menu/$section': {
       id: '/menu/$section'
       path: '/menu/$section'
@@ -82,11 +173,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MenuSectionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/menu/$categoryKey': {
+      id: '/admin/menu/$categoryKey'
+      path: '/menu/$categoryKey'
+      fullPath: '/admin/menu/$categoryKey'
+      preLoaderRoute: typeof AdminMenuCategoryKeyRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminMenuCategoryKeyRoute: typeof AdminMenuCategoryKeyRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminLoginRoute: AdminLoginRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminMenuCategoryKeyRoute: AdminMenuCategoryKeyRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  TrouvezNousRoute: TrouvezNousRoute,
   MenuSectionRoute: MenuSectionRoute,
   MenuIndexRoute: MenuIndexRoute,
 }
